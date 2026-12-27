@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 148" width="470" height="148" role="img" aria-label="ReelPilot">
+  <style>
+    .mono { font-family: ui-monospace, SFMono-Regular, 'Cascadia Code', 'JetBrains Mono', Consolas, Menlo, monospace; }
+    .sans { font-family: 'Space Grotesk', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif; }
+    @keyframes pulse { 0%,100%{opacity:.45} 50%{opacity:1} }
+    @keyframes updown { 0%,100%{transform:translateY(3px)} 50%{transform:translateY(-3px)} }
+    .pulse { animation: pulse 2s ease-in-out infinite; }
+    .bob { animation: updown 1.8s ease-in-out infinite; }
+  </style>
+  <rect x="1" y="1" width="468" height="146" fill="#0c0c0b" stroke="#44443b" stroke-width="1"/>
+  <rect x="1" y="1" width="3" height="146" fill="#a855f7"/>
+  <line x1="1" y1="30" x2="469" y2="30" stroke="#282823" stroke-width="1"/>
+
+  <text x="16" y="20" class="mono" font-size="9.5" letter-spacing="1.2" fill="#ff4f1f">02 // ANDROID / A11Y</text>
+  <text x="456" y="20" text-anchor="end" class="mono" font-size="9.5" fill="#e5a93c">★ 1</text>
+
+  <text x="16" y="57" class="sans" font-size="20" font-weight="700" fill="#ece8df">ReelPilot</text>
+  <text x="16" y="76" class="mono" font-size="10.2" fill="#a49e92">Voice &amp; gesture feed-scrolling overlay</text>
+  <text x="16" y="92" class="mono" font-size="10.2" fill="#787368">Kotlin 2.2 · Compose · AccessibilityService</text>
+
+  <!-- Mini bespoke live schematic strip -->
+  <rect x="16" y="106" width="438" height="28" fill="#141412" stroke="#282823" stroke-width="1"/>
+  
+          <circle cx="29" cy="120" r="3" fill="#38d975" class="pulse"/>
+          <text x="38" y="124" class="mono" font-size="9" fill="#38d975">BINDING: CONNECTED</text>
+          <g class="bob" fill="#ff4f1f">
+            <text x="330" y="124" class="mono" font-size="11">▲ SWIPE</text>
+          </g>
+          <text x="444" y="124" text-anchor="end" class="mono" font-size="9" fill="#787368">API 26→36</text>
+</svg>

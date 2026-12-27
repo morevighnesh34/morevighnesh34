@@ -1,28 +1,53 @@
-<a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=morevighnesh34"><picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-map?username=morevighnesh34&mode=light&v=2026-12-27" />
-  <img src="https://www.gitskins.com/api/section/metro-map?username=morevighnesh34&mode=dark&v=2026-12-27" width="100%" alt="Vighnesh More's repositories as a metro map, one line per language" />
-</picture></a>
+<div align="center">
 
-<sub>Every line is a language I write; every stop is one of my projects.</sub>
+<!-- Animated Console Engineering Dossier Header -->
+<a href="https://morevighnesh34.github.io/Portfolio/">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
+    <img src="./assets/hero-dark.svg" width="100%" alt="Vighnesh More — Animated Console Engineering Dossier" />
+  </picture>
+</a>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-about?username=morevighnesh34&mode=light&v=2026-12-27" />
-  <img src="https://www.gitskins.com/api/section/metro-about?username=morevighnesh34&mode=dark&v=2026-12-27" width="100%" alt="About Vighnesh More: IT graduate building practical software with Python, Java, React, and Android. Exploring AI, computer vision, and automation. DSA, Mumbai, India" />
-</picture>
+<br />
 
-<a href="https://github.com/morevighnesh34/HandSign"><picture><source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-card?username=morevighnesh34&i=0&r=HandSign&mode=light&v=2026-12-27" /><img src="https://www.gitskins.com/api/section/metro-card?username=morevighnesh34&i=0&r=HandSign&mode=dark&v=2026-12-27" width="49%" alt="HandSign: Real-time Indian Sign Language (ISL) translator with Python, MediaPipe, React, Tauri 2, and Capacitor." /></picture></a> <a href="https://github.com/morevighnesh34/ReelPilot"><picture><source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-card?username=morevighnesh34&i=1&r=ReelPilot&mode=light&v=2026-12-27" /><img src="https://www.gitskins.com/api/section/metro-card?username=morevighnesh34&i=1&r=ReelPilot&mode=dark&v=2026-12-27" width="49%" alt="ReelPilot: Voice- and gesture-controlled Android accessibility overlay (Kotlin + Jetpack Compose)." /></picture></a>
-<a href="https://github.com/morevighnesh34/API-Rate-Limiter-Monitor"><picture><source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-card?username=morevighnesh34&i=2&r=API-Rate-Limiter-Monitor&mode=light&v=2026-12-27" /><img src="https://www.gitskins.com/api/section/metro-card?username=morevighnesh34&i=2&r=API-Rate-Limiter-Monitor&mode=dark&v=2026-12-27" width="49%" alt="API-Rate-Limiter-Monitor: Sliding-window API rate limiter and live traffic monitor (Java 23, Spring Boot 3.5, MySQL 8)." /></picture></a> <a href="https://github.com/morevighnesh34/QueryBee"><picture><source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-card?username=morevighnesh34&i=3&r=QueryBee&mode=light&v=2026-12-27" /><img src="https://www.gitskins.com/api/section/metro-card?username=morevighnesh34&i=3&r=QueryBee&mode=dark&v=2026-12-27" width="49%" alt="QueryBee: Embeddable college-assistant chatbot widget (React, Vite, Express, Dialogflow)." /></picture></a>
+<!-- Animated Systems Topology Map -->
+<a href="https://morevighnesh34.github.io/Portfolio/#systems">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/topology-light.svg" />
+    <img src="./assets/topology-dark.svg" width="100%" alt="Systems Topology Diagram connecting HandSign, ReelPilot, API Rate-Limiter, QueryBee, and Portfolio" />
+  </picture>
+</a>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-stack?username=morevighnesh34&mode=light&v=2026-12-27" />
-  <img src="https://www.gitskins.com/api/section/metro-stack?username=morevighnesh34&mode=dark&v=2026-12-27" width="100%" alt="Languages: Python, TypeScript, JavaScript, Java, Kotlin, CSS" />
-</picture>
+<!-- Clickable Animated Project Cards (2x2 Grid) -->
+<a href="https://github.com/morevighnesh34/HandSign"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card-handsign-light.svg" /><img src="./assets/card-handsign-dark.svg" width="49%" alt="HandSign — Real-time Indian Sign Language translator" /></picture></a>
+<a href="https://github.com/morevighnesh34/ReelPilot"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card-reelpilot-light.svg" /><img src="./assets/card-reelpilot-dark.svg" width="49%" alt="ReelPilot — Android accessibility overlay" /></picture></a>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="https://www.gitskins.com/api/section/metro-log?username=morevighnesh34&mode=light&v=2026-12-27" />
-  <img src="https://www.gitskins.com/api/section/metro-log?username=morevighnesh34&mode=dark&v=2026-12-27" width="100%" alt="The last 26 weeks of contributions, the streak and the year" />
-</picture>
+<a href="https://github.com/morevighnesh34/API-Rate-Limiter-Monitor"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card-ratelimiter-light.svg" /><img src="./assets/card-ratelimiter-dark.svg" width="49%" alt="API Rate-Limiter & Traffic Monitor — Java 23 Spring Boot AOP" /></picture></a>
+<a href="https://query-bee-mauve.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card-querybee-light.svg" /><img src="./assets/card-querybee-dark.svg" width="49%" alt="QueryBee — Embeddable Dialogflow college chatbot" /></picture></a>
 
-<a href="https://github.com/morevighnesh34">GitHub</a>
+<!-- Animated DSA Telemetry & 2021–2028 Education Route -->
+<a href="https://morevighnesh34.github.io/Portfolio/#dsa">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg" />
+    <img src="./assets/telemetry-dark.svg" width="100%" alt="DSA Telemetry (LeetCode Vighnesh1234, Codeforces iLikeBiryani) and 2021–2028 Education Path" />
+  </picture>
+</a>
 
-<sub>Commit Metro · every line is a language, every stop a project · made with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=morevighnesh34">GitSkins</a></sub>
+<!-- Source Footprint Bar & CLI Footer -->
+<a href="https://morevighnesh34.github.io/Portfolio/">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
+    <img src="./assets/footer-dark.svg" width="100%" alt="Source Footprint across public repositories and live portfolio link" />
+  </picture>
+</a>
+
+<br />
+
+**[`LIVE PORTFOLIO`](https://morevighnesh34.github.io/Portfolio/)** &nbsp;·&nbsp;
+**[`LEETCODE`](https://leetcode.com/u/Vighnesh1234/)** &nbsp;·&nbsp;
+**[`CODEFORCES`](https://codeforces.com/profile/iLikeBiryani)** &nbsp;·&nbsp;
+**[`QUERYBEE DEMO`](https://query-bee-mauve.vercel.app)** &nbsp;·&nbsp;
+**[`INSTAGRAM`](https://www.instagram.com/vighnesh_34_/)** &nbsp;·&nbsp;
+**[`EMAIL`](mailto:morevighnesh123@gmail.com)**
+
+</div>
