@@ -86,7 +86,95 @@ const PLANET_DARK_SHADE = {
   '#dea584': '#8c6148',
 };
 
-// Blocky Minecraft-style pixel planet sphere centered at (cx, cy)
+// Custom Minecraft-style pixel sprites for all 8 real-life planets + generic language sphere
+function pixelSprite(cx, cy, map, palette, unit) {
+  const h = map.length;
+  const w = map[0].length;
+  const ox = (w * unit) / 2;
+  const oy = (h * unit) / 2;
+  const out = [];
+  for (let r = 0; r < h; r++) {
+    for (let c = 0; c < w; c++) {
+      const ch = map[r][c];
+      if (ch === '0' || !palette[ch]) continue;
+      out.push(
+        `<rect x="${+(cx - ox + c * unit).toFixed(1)}" y="${+(cy - oy + r * unit).toFixed(1)}" width="${unit}" height="${unit}" fill="${palette[ch]}" shape-rendering="crispEdges"/>`
+      );
+    }
+  }
+  return out.join('');
+}
+
+const SOLAR_PLANETS = [
+  {
+    name: 'MERCURY',
+    short: 'MER',
+    color: '#a1a1aa',
+    rx: 68, ry: 22, dur: 8, begin: -4.8, unit: 1.8,
+    map: ['0110','1121','1213','0330'],
+    pal: { '1': '#a1a1aa', '2': '#d4d4d8', '3': '#52525b' },
+  },
+  {
+    name: 'VENUS',
+    short: 'VEN',
+    color: '#e7c88a',
+    rx: 100, ry: 32, dur: 11.5, begin: -0.9, unit: 2.0,
+    map: ['01110','12211','11131','11331','03330'],
+    pal: { '1': '#e7c88a', '2': '#fef0c7', '3': '#b88b4a' },
+  },
+  {
+    name: 'EARTH',
+    short: 'EAR',
+    color: '#3b82f6',
+    rx: 134, ry: 43, dur: 15.5, begin: -11.4, unit: 2.1,
+    map: ['012210','112211','122113','111213','113123','033330'],
+    pal: { '1': '#3b82f6', '2': '#4ade80', '3': '#1d4ed8' },
+  },
+  {
+    name: 'MARS',
+    short: 'MAR',
+    color: '#d9534f',
+    rx: 168, ry: 54, dur: 20, begin: -7.0, unit: 1.9,
+    map: ['01110','12111','11311','11131','03330'],
+    pal: { '1': '#d9534f', '2': '#f08a6c', '3': '#8f2d27' },
+  },
+  {
+    name: 'JUPITER',
+    short: 'JUP',
+    color: '#d4a373',
+    rx: 222, ry: 73, dur: 27, begin: -15.6, unit: 2.5,
+    map: ['00111100','01222210','11111113','12422233','11111133','12222333','03333330','00333300'],
+    pal: { '1': '#d4a373', '2': '#f3e5cc', '3': '#8c5d37', '4': '#c2410c' },
+  },
+  {
+    name: 'SATURN',
+    short: 'SAT',
+    color: '#e5c983',
+    rx: 274, ry: 91, dur: 34, begin: -9.5, unit: 2.4,
+    ring: true,
+    map: ['0011100','0122110','1111131','1222331','0113330','0033300'],
+    pal: { '1': '#e5c983', '2': '#fef3c7', '3': '#a17c3a' },
+  },
+  {
+    name: 'URANUS',
+    short: 'URA',
+    color: '#7dd3c8',
+    rx: 322, ry: 108, dur: 41, begin: -27.5, unit: 2.1,
+    thinRing: true,
+    map: ['011110','122111','111131','111331','133331','033330'],
+    pal: { '1': '#7dd3c8', '2': '#ccfbf1', '3': '#2f8f83' },
+  },
+  {
+    name: 'NEPTUNE',
+    short: 'NEP',
+    color: '#4f6fd6',
+    rx: 366, ry: 124, dur: 49, begin: -2.0, unit: 2.1,
+    map: ['011110','122111','111213','111133','133333','033330'],
+    pal: { '1': '#4f6fd6', '2': '#93c5fd', '3': '#263a82' },
+  },
+];
+
+// Blocky Minecraft-style pixel planet sphere centered at (cx, cy) — used in stack & cards
 function pixelPlanet(cx, cy, r, color, { ring = false, t } = {}) {
   const shade = PLANET_DARK_SHADE[color] ?? '#27272a';
   const unit = Math.max(2, Math.round((r * 2) / 7));
@@ -240,6 +328,7 @@ async function gatherData() {
     totalStars: 6,
     contributions: 144,
     activeRepo: 'Portfolio',
+    repoNames: ['HandSign', 'ReelPilot', 'Rate-Limiter', 'QueryBee', 'Portfolio'],
     repoStars: {
       HandSign: 2,
       ReelPilot: 1,
@@ -308,6 +397,11 @@ async function gatherData() {
       data.totalStars = repos.reduce((s, r) => s + (r.stargazers_count ?? 0), 0);
       const nonProfile = repos.filter((r) => r.name.toLowerCase() !== USERNAME.toLowerCase());
       if (nonProfile[0]) data.activeRepo = nonProfile[0].name;
+      if (nonProfile.length > 0) {
+        data.repoNames = nonProfile.slice(0, 6).map((r) =>
+          r.name === 'API-Rate-Limiter-Monitor' ? 'Rate-Limiter' : r.name
+        );
+      }
       const langTotals = new Map();
       for (const r of nonProfile) {
         data.repoStars[r.name] = r.stargazers_count ?? 0;
@@ -417,56 +511,121 @@ async function gatherData() {
   return data;
 }
 
-// ---------- 1. SOLAR SYSTEM HERO ORRERY (880x430) ----------
+// ---------- 1. REAL-LIFE SOLAR SYSTEM + MILKY WAY REPO SHOOTING STARS (880x468) ----------
 function makeHero(t, mode, data) {
   const w = 880;
-  const h = 430;
+  const h = 468;
   const cx = 440;
-  const cy = 240;
-  const totalBytes = Math.max(1, data.languages.reduce((s, l) => s + l.bytes, 0));
+  const cy = 248;
 
-  const orbits = [
-    { rx: 112, ry: 34, dur: 11, begin: -2, planetR: 12, ring: true },
-    { rx: 168, ry: 52, dur: 17, begin: -9, planetR: 10, ring: false },
-    { rx: 226, ry: 72, dur: 24, begin: -5, planetR: 9, ring: false },
-    { rx: 282, ry: 90, dur: 32, begin: -18, planetR: 8, ring: false },
-    { rx: 336, ry: 108, dur: 41, begin: -12, planetR: 8, ring: false },
-  ];
+  const stars = seededStars(54, w, h, { x1: 230, x2: 650, y1: 12, y2: 96 });
 
-  const stars = seededStars(48, w, h, { x1: 250, x2: 630, y1: 14, y2: 96 });
-  const legendItems = data.languages.slice(0, 5).map((l) => ({
-    label: `${l.name.toUpperCase()} ${Math.round((l.bytes / totalBytes) * 100)}%`,
-    color: l.color,
-  }));
-
-  // Small asteroid belt pixels between orbit 2 and 3
-  const asteroids = [];
-  for (let i = 0; i < 20; i++) {
-    const ang = (i / 20) * Math.PI * 2 + 0.15;
-    const ax = +(cx + Math.cos(ang) * 197).toFixed(1);
-    const ay = +(cy + Math.sin(ang) * 62).toFixed(1);
-    asteroids.push(
-      `<rect x="${ax}" y="${ay}" width="2" height="2" fill="${t.faint}" opacity="0.55" shape-rendering="crispEdges"/>`
+  // Deterministic Milky Way stardust ribbon sweeping diagonally bottom-left -> top-right
+  let ms = 987654321;
+  const mRand = () => {
+    ms = (ms * 1664525 + 1013904223) >>> 0;
+    return ms / 4294967296;
+  };
+  const milkyDots = [];
+  for (let i = 0; i < 88; i++) {
+    const u = mRand();
+    const spread = (mRand() - 0.5) * 2 * (mRand() * 68);
+    const x = +(20 + u * 840).toFixed(1);
+    const y = +(388 - u * 316 + spread).toFixed(1);
+    if (y < 92 || y > 394 || x < 16 || x > w - 16) continue;
+    const sz = mRand() > 0.85 ? 2 : 1.5;
+    const op = +(0.12 + mRand() * 0.42).toFixed(2);
+    milkyDots.push(
+      `<rect x="${x}" y="${y}" width="${sz}" height="${sz}" fill="${t.star}" opacity="${op}" shape-rendering="crispEdges"/>`
     );
   }
 
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Vighnesh More Solar System">
+  // Rocky asteroid belt pixels between Mars (rx=168,ry=54) and Jupiter (rx=222,ry=73)
+  const asteroids = [];
+  for (let i = 0; i < 36; i++) {
+    const ang = (i / 36) * Math.PI * 2 + (mRand() - 0.5) * 0.14;
+    const jitter = (mRand() - 0.5) * 10;
+    const ax = +(cx + Math.cos(ang) * (194 + jitter)).toFixed(1);
+    const ay = +(cy + Math.sin(ang) * (63 + jitter * 0.35)).toFixed(1);
+    const sz = i % 3 === 0 ? 2.5 : 1.8;
+    asteroids.push(
+      `<rect x="${ax}" y="${ay}" width="${sz}" height="${sz}" fill="${t.faint}" opacity="${i % 2 === 0 ? 0.7 : 0.4}" shape-rendering="crispEdges"/>`
+    );
+  }
+
+  // Shooting stars = GitHub Repositories all streaking cleanly along the Milky Way diagonal
+  const repoLabels = (data.repoNames ?? ['HandSign', 'ReelPilot', 'Rate-Limiter', 'QueryBee', 'Portfolio'])
+    .slice(0, 5)
+    .map((n) => n.toUpperCase());
+
+  const meteorTracks = [
+    { x1: 20, y1: 274, x2: 390, y2: 138, dur: 8.4, begin: -2.2 },
+    { x1: 80, y1: 382, x2: 470, y2: 240, dur: 9.0, begin: -5.6 },
+    { x1: 410, y1: 256, x2: 830, y2: 102, dur: 7.8, begin: -3.1 },
+    { x1: 240, y1: 240, x2: 680, y2: 80, dur: 9.2, begin: -4.4 },
+    { x1: 380, y1: 384, x2: 825, y2: 222, dur: 8.2, begin: -1.8 },
+  ];
+
+  const shootingStars = repoLabels.map((name, i) => {
+    const tr = meteorTracks[i % meteorTracks.length];
+    const angle = (Math.atan2(tr.y2 - tr.y1, tr.x2 - tr.x1) * 180) / Math.PI;
+    const tagText = `★ ${name}`;
+    const tagW = measurePixelText(tagText, 1.15) + 8;
+    const pathD = `M ${tr.x1} ${tr.y1} L ${tr.x2} ${tr.y2}`;
+    return `
+  <g>
+    <animateMotion dur="${tr.dur}s" begin="${tr.begin}s" repeatCount="indefinite" path="${pathD}"/>
+    <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.06;0.14;0.78;0.9;1" dur="${tr.dur}s" begin="${tr.begin}s" repeatCount="indefinite"/>
+    <!-- Blazing fading comet tail (userSpaceOnUse gradient so horizontal/angled lines never clip!) -->
+    <g transform="rotate(${angle.toFixed(1)})">
+      <line x1="-68" y1="0" x2="0" y2="0" stroke="url(#tail-${mode})" stroke-width="2.6" stroke-linecap="round"/>
+      <line x1="-38" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="1.2" opacity="0.85"/>
+    </g>
+    <!-- Bright blocky pixel star head -->
+    <rect x="-3" y="-3" width="6" height="6" fill="${t.sun}" opacity="0.65" shape-rendering="crispEdges"/>
+    <rect x="-2" y="-2" width="4" height="4" fill="#ffffff" shape-rendering="crispEdges"/>
+    <!-- Repo label gliding above shooting star -->
+    <rect x="${(-tagW / 2).toFixed(1)}" y="-19" width="${tagW.toFixed(1)}" height="12" fill="${t.bg}" stroke="${t.sun}" stroke-width="0.9" opacity="0.9" shape-rendering="crispEdges"/>
+    ${pixelText(tagText, 0, -16, { px: 1.15, fill: t.sun, align: 'center' })}
+  </g>`;
+  });
+
+  // Compact bottom planet order strip (centered across 828px)
+  const planetChipW = 94;
+  const planetStripStart = cx - (SOLAR_PLANETS.length * planetChipW) / 2 + 12;
+
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Vighnesh More Real-Life Solar System with Repository Shooting Stars">
   <defs>
     <radialGradient id="sunGlow-${mode}" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="${t.sun}" stop-opacity="${mode === 'dark' ? '0.28' : '0.18'}"/>
+      <stop offset="0%" stop-color="${t.sun}" stop-opacity="${mode === 'dark' ? '0.32' : '0.2'}"/>
       <stop offset="55%" stop-color="${t.sunMid}" stop-opacity="${mode === 'dark' ? '0.09' : '0.06'}"/>
       <stop offset="100%" stop-color="${t.bg}" stop-opacity="0"/>
     </radialGradient>
+    <linearGradient id="tail-${mode}" gradientUnits="userSpaceOnUse" x1="-68" y1="0" x2="0" y2="0">
+      <stop offset="0%" stop-color="${t.sun}" stop-opacity="0"/>
+      <stop offset="55%" stop-color="${t.sun}" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="1"/>
+    </linearGradient>
+    <filter id="mwBlur-${mode}" x="-20%" y="-40%" width="140%" height="180%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <clipPath id="skyClip-${mode}"><rect x="10" y="92" width="${w - 20}" height="304"/></clipPath>
   </defs>
   <style>
-    @keyframes tw { 0%,100%{opacity:0.25} 50%{opacity:0.95} }
-    @keyframes pulse { 0%,100%{opacity:0.8} 50%{opacity:1} }
-    .sun-p { animation: pulse 3.2s ease-in-out infinite; }
+    @keyframes pulse { 0%,100%{opacity:0.84} 50%{opacity:1} }
+    .sun-p { animation: pulse 3s ease-in-out infinite; }
   </style>
 
   ${frameBorder(w, h, t)}
 
-  <!-- Pixel Starfield (pure monochrome, zero blue) -->
+  <!-- Soft blurred Milky Way stardust band (no hard polygon edge) -->
+  <g clip-path="url(#skyClip-${mode})">
+    <ellipse cx="440" cy="248" rx="490" ry="44" transform="rotate(-20 440 248)" fill="${mode === 'dark' ? '#e4e4e7' : '#52525b'}" opacity="${mode === 'dark' ? '0.075' : '0.055'}" filter="url(#mwBlur-${mode})"/>
+    <ellipse cx="440" cy="248" rx="440" ry="18" transform="rotate(-20 440 248)" fill="${t.sunCore}" opacity="${mode === 'dark' ? '0.05' : '0.03'}" filter="url(#mwBlur-${mode})"/>
+    ${milkyDots.join('')}
+  </g>
+
+  <!-- Monochrome pixel starfield -->
   ${stars
     .map(
       (s) =>
@@ -475,60 +634,66 @@ function makeHero(t, mode, data) {
     .join('')}
 
   <!-- Title Header (Minecraft pixel font) -->
-  ${pixelText('SOLAR SYSTEM // @' + USERNAME.toUpperCase(), 26, 20, { px: 1.5, fill: t.faint })}
-  ${pixelText('VIGHNESH MORE', cx, 36, { px: 4, gap: 1, fill: t.ink, shadow: t.shadow, align: 'center' })}
-  ${pixelText('YOU ARE THE SUN · LANGUAGES ORBIT AS PLANETS', cx, 72, { px: 1.5, fill: t.muted, align: 'center' })}
-  ${pixelText('LIVE', w - 26, 20, { px: 1.5, fill: t.ok, align: 'right' })}
-  <rect x="${w - 66}" y="22" width="5" height="5" fill="${t.ok}" shape-rendering="crispEdges">
+  ${pixelText('MILKY WAY // @' + USERNAME.toUpperCase(), 26, 20, { px: 1.45, fill: t.faint })}
+  ${pixelText('VIGHNESH MORE', cx, 35, { px: 4, gap: 1, fill: t.ink, shadow: t.shadow, align: 'center' })}
+  ${pixelText('REAL-LIFE ORBITS · REPOS AS SHOOTING STARS', cx, 71, { px: 1.45, fill: t.muted, align: 'center' })}
+  ${pixelText('LIVE', w - 26, 20, { px: 1.45, fill: t.ok, align: 'right' })}
+  <rect x="${w - 64}" y="22" width="5" height="5" fill="${t.ok}" shape-rendering="crispEdges">
     <animate attributeName="opacity" values="0.3;1;0.3" dur="2s" repeatCount="indefinite"/>
   </rect>
 
-  <!-- Soft golden aura behind pixel Sun -->
-  <circle cx="${cx}" cy="${cy}" r="118" fill="url(#sunGlow-${mode})"/>
+  <!-- Warm Sun Aura -->
+  <circle cx="${cx}" cy="${cy}" r="108" fill="url(#sunGlow-${mode})"/>
 
-  <!-- Orbit Rings (pure dark zinc, zero blue) -->
-  ${orbits
-    .map(
-      (o, i) =>
-        `<ellipse cx="${cx}" cy="${cy}" rx="${o.rx}" ry="${o.ry}" fill="none" stroke="${i === 0 ? t.orbitStrong : t.orbit}" stroke-width="${i === 0 ? 1.5 : 1.2}" stroke-dasharray="${i % 2 === 0 ? '4 4' : '2 5'}"/>`
-    )
-    .join('')}
+  <!-- 8 Real-Life Planetary Orbit Rings (Mercury -> Neptune) -->
+  ${SOLAR_PLANETS.map(
+    (p, i) =>
+      `<ellipse cx="${cx}" cy="${cy}" rx="${p.rx}" ry="${p.ry}" fill="none" stroke="${i % 2 === 0 ? t.orbitStrong : t.orbit}" stroke-width="${i >= 4 ? 1.15 : 1}" stroke-dasharray="${i >= 4 ? '4 4' : '2 4'}"/>`
+  ).join('')}
 
-  <!-- Blocky Asteroid Belt -->
+  <!-- Asteroid Belt (between Mars & Jupiter) -->
   ${asteroids.join('')}
 
   <!-- Central Blocky Pixel Sun -->
   <g class="sun-p">
-    ${pixelSun(cx, cy, 5.5, t)}
+    ${pixelSun(cx, cy, 4.6, t)}
   </g>
-  ${pixelText('SUN', cx, cy + 31, { px: 1.5, fill: t.sun, align: 'center' })}
+  ${pixelText('SUN', cx, cy + 25, { px: 1.25, fill: t.sun, align: 'center' })}
 
-  <!-- Orbiting Language Planets -->
-  ${data.languages
-    .slice(0, 5)
-    .map((l, i) => {
-      const o = orbits[i];
-      const p = ellipsePath(cx, cy, o.rx, o.ry, i % 2 === 1);
-      const pct = Math.round((l.bytes / totalBytes) * 100);
-      const tag = `${l.name.toUpperCase()} ${pct}%`;
-      return `
+  <!-- All 8 Planets Orbiting in Exact Astronomical Order -->
+  ${SOLAR_PLANETS.map((p, i) => {
+    const orbitPath = ellipsePath(cx, cy, p.rx, p.ry, i % 2 === 1);
+    const sprite = pixelSprite(0, 0, p.map, p.pal, p.unit);
+    const saturnRing = p.ring
+      ? `<ellipse cx="0" cy="0" rx="15" ry="4.2" fill="none" stroke="${t.inkSoft}" stroke-width="1.8" opacity="0.85" transform="rotate(-18)"/>`
+      : '';
+    const uranusRing = p.thinRing
+      ? `<ellipse cx="0" cy="0" rx="11" ry="2.8" fill="none" stroke="#99f6e4" stroke-width="1.1" opacity="0.55" transform="rotate(72)"/>`
+      : '';
+    const labelY = p.map.length * p.unit * 0.5 + 4;
+    return `
   <g>
-    <animateMotion dur="${o.dur}s" begin="${o.begin}s" repeatCount="indefinite" path="${p}"/>
-    ${pixelPlanet(0, 0, o.planetR, l.color, { ring: o.ring, t })}
-    <rect x="${-measurePixelText(tag, 1.25) / 2 - 4}" y="${-o.planetR - 18}" width="${measurePixelText(tag, 1.25) + 8}" height="12" fill="${t.bg}" stroke="${t.border}" stroke-width="1" opacity="0.92" shape-rendering="crispEdges"/>
-    ${pixelText(tag, 0, -o.planetR - 15, { px: 1.25, fill: t.ink, align: 'center' })}
+    <animateMotion dur="${p.dur}s" begin="${p.begin}s" repeatCount="indefinite" path="${orbitPath}"/>
+    ${saturnRing}${uranusRing}
+    ${sprite}
+    ${pixelText(p.short, 0, labelY, { px: 1.05, fill: t.muted, align: 'center' })}
   </g>`;
-    })
-    .join('')}
+  }).join('')}
 
-  <!-- Bottom Legend Strip -->
-  <line x1="16" y1="382" x2="${w - 16}" y2="382" stroke="${t.border}" stroke-width="1"/>
-  ${legendItems
-    .map((it, i) => {
-      const lx = 34 + i * 168;
-      return `<rect x="${lx}" y="395" width="9" height="9" fill="${it.color}" shape-rendering="crispEdges"/>${pixelText(it.label, lx + 15, 396, { px: 1.35, fill: t.inkSoft })}`;
-    })
-    .join('')}
+  <!-- Repository Shooting Stars streaking across Milky Way -->
+  <g clip-path="url(#skyClip-${mode})">
+    ${shootingStars.join('')}
+  </g>
+
+  <!-- Bottom Dual Legend: Real Planet Order + Shooting-Star Repositories -->
+  <line x1="16" y1="402" x2="${w - 16}" y2="402" stroke="${t.border}" stroke-width="1"/>
+  ${SOLAR_PLANETS.map((p, i) => {
+    const lx = planetStripStart + i * planetChipW;
+    return `<rect x="${lx}" y="414" width="8" height="8" fill="${p.color}" shape-rendering="crispEdges"/>${pixelText(`${i + 1}.${p.short}`, lx + 12, 414, { px: 1.25, fill: t.inkSoft })}`;
+  }).join('')}
+
+  <line x1="16" y1="432" x2="${w - 16}" y2="432" stroke="${t.border}" stroke-width="1"/>
+  ${pixelText(`★ SHOOTING STARS (REPOS): ${repoLabels.join(' · ')}`, cx, 443, { px: 1.25, fill: t.sun, align: 'center' })}
 </svg>`;
 }
 
