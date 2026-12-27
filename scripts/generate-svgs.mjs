@@ -63,6 +63,18 @@ const THEMES = {
   },
 };
 
+const LANG_SHORT = {
+  Python: 'PY',
+  TypeScript: 'TS',
+  JavaScript: 'JS',
+  Java: 'JAVA',
+  Kotlin: 'KT',
+  CSS: 'CSS',
+  HTML: 'HTML',
+  Rust: 'RUST',
+  PowerShell: 'PS',
+};
+
 const LANG_COLORS = {
   Python: '#3572a5',
   TypeScript: '#3178c6',
@@ -348,6 +360,9 @@ async function gatherData() {
       { name: 'JavaScript', bytes: 233209, color: '#f1e05a' },
       { name: 'Java', bytes: 160270, color: '#b07219' },
       { name: 'Kotlin', bytes: 159859, color: '#a97bff' },
+      { name: 'CSS', bytes: 78000, color: '#ec4899' },
+      { name: 'HTML', bytes: 57000, color: '#e34c26' },
+      { name: 'Rust', bytes: 30208, color: '#dea584' },
     ],
     lc: { all: 116, easy: 70, medium: 39, hard: 7, streak: 51 },
     cf: { ok: 16, total: 17 },
@@ -403,6 +418,7 @@ async function gatherData() {
         );
       }
       const langTotals = new Map();
+      let fetchedLangRepos = 0;
       for (const r of nonProfile) {
         data.repoStars[r.name] = r.stargazers_count ?? 0;
         data.repoForks[r.name] = r.forks_count ?? 0;
@@ -411,19 +427,21 @@ async function gatherData() {
             `https://api.github.com/repos/${USERNAME}/${encodeURIComponent(r.name)}/languages`,
             { headers: ghHeaders }
           );
+          if (Object.keys(lm).length > 0) fetchedLangRepos++;
           for (const [k, v] of Object.entries(lm)) {
-            if (v > 0 && k !== 'PowerShell') {
+            if (v > 0 && k !== 'PowerShell' && k !== 'NSIS') {
               langTotals.set(k, (langTotals.get(k) ?? 0) + v);
             }
           }
         } catch {
-          // ignore
+          // ignore rate-limit error for individual repo
         }
       }
-      if (langTotals.size > 0) {
+      // Only overwrite verified language totals when all/nearly all repos responded (prevents 403 partial skew)
+      if (fetchedLangRepos >= Math.max(4, nonProfile.length - 1) && langTotals.size >= 5) {
         data.languages = [...langTotals.entries()]
           .sort((a, b) => b[1] - a[1])
-          .slice(0, 5)
+          .slice(0, 8)
           .map(([name, bytes]) => ({
             name,
             bytes,
@@ -553,21 +571,109 @@ function makeHero(t, mode, data) {
     );
   }
 
-  // Shooting stars = GitHub Repositories all streaking cleanly along the Milky Way diagonal
+  // Shooting stars = GitHub Repositories with randomized directions, guaranteed to AVOID the Sun!
   const repoLabels = (data.repoNames ?? ['HandSign', 'ReelPilot', 'Rate-Limiter', 'QueryBee', 'Portfolio'])
     .slice(0, 5)
     .map((n) => n.toUpperCase());
 
-  const meteorTracks = [
-    { x1: 20, y1: 274, x2: 390, y2: 138, dur: 8.4, begin: -2.2 },
-    { x1: 80, y1: 382, x2: 470, y2: 240, dur: 9.0, begin: -5.6 },
-    { x1: 410, y1: 256, x2: 830, y2: 102, dur: 7.8, begin: -3.1 },
-    { x1: 240, y1: 240, x2: 680, y2: 80, dur: 9.2, begin: -4.4 },
-    { x1: 380, y1: 384, x2: 825, y2: 222, dur: 8.2, begin: -1.8 },
+  // Seed varies daily on every auto-sync so directions feel fresh while remaining deterministic per build
+  const seedStr = `${data.updated}-${repoLabels.join('')}`;
+  let rs = 2166136261;
+  for (let i = 0; i < seedStr.length; i++) {
+    rs ^= seedStr.charCodeAt(i);
+    rs = Math.imul(rs, 16777619) >>> 0;
+  }
+  const rRand = () => {
+    rs = (rs * 1664525 + 1013904223) >>> 0;
+    return rs / 4294967296;
+  };
+
+  // Strict Sun exclusion ellipse centered at (cx=440, cy=248)
+  const avoidSun = (x1, y1, x2, y2) => {
+    const samples = 24;
+    for (let s = 0; s <= samples; s++) {
+      const f = s / samples;
+      const px = x1 + (x2 - x1) * f;
+      const py = y1 + (y2 - y1) * f;
+      const nx = (px - cx) / 165;
+      const ny = (py - cy) / 86;
+      if (nx * nx + ny * ny < 1.0) return false;
+    }
+    return true;
+  };
+
+  // 5 distinct outer sky corridors (all directions: TL->BR, TR->BL, BL->TR, BR->TL, L->R/R->L)
+  // Guaranteed clear of the central Sun + inner planet cluster
+  const fallbackTracks = [
+    { x1: 36, y1: 112, x2: 330, y2: 186, dur: 7.4, begin: -2.0 },  // Top-left -> down-right
+    { x1: 842, y1: 116, x2: 515, y2: 158, dur: 8.2, begin: -3.5 }, // Top-right -> left
+    { x1: 52, y1: 362, x2: 268, y2: 238, dur: 8.8, begin: -4.8 },  // Bottom-left -> up-right
+    { x1: 836, y1: 364, x2: 560, y2: 338, dur: 7.9, begin: -1.4 }, // Bottom-right -> left
+    { x1: 245, y1: 110, x2: 650, y2: 122, dur: 9.1, begin: -5.6 }, // High sweep left -> right
   ];
 
+  // Attempt randomized multi-direction tracks for each repo while respecting Sun clearance
+  const pickMeteorTrack = (idx) => {
+    for (let attempt = 0; attempt < 40; attempt++) {
+      const zone = (idx + attempt) % 4; // 0=top band, 1=bottom band, 2=left flank, 3=right flank
+      let x1, y1, x2, y2;
+      if (zone === 0) {
+        // High sky: either L->R or R->L at slight random slope
+        const dir = rRand() > 0.5 ? 1 : -1;
+        x1 = dir === 1 ? 30 + rRand() * 210 : 620 + rRand() * 230;
+        x2 = x1 + dir * (230 + rRand() * 200);
+        y1 = 104 + rRand() * 52;
+        y2 = 104 + rRand() * 56;
+      } else if (zone === 1) {
+        // Low sky: either L->R or R->L below Sun
+        const dir = rRand() > 0.5 ? 1 : -1;
+        x1 = dir === 1 ? 40 + rRand() * 220 : 610 + rRand() * 230;
+        x2 = x1 + dir * (220 + rRand() * 200);
+        y1 = 336 + rRand() * 48;
+        y2 = 336 + rRand() * 48;
+      } else if (zone === 2) {
+        // Left flank diagonal (up or down)
+        const up = rRand() > 0.5;
+        x1 = 26 + rRand() * 80;
+        x2 = 200 + rRand() * 90;
+        y1 = up ? 290 + rRand() * 88 : 112 + rRand() * 75;
+        y2 = up ? 120 + rRand() * 75 : 295 + rRand() * 82;
+      } else {
+        // Right flank diagonal (up or down)
+        const up = rRand() > 0.5;
+        x1 = 760 + rRand() * 90;
+        x2 = 590 + rRand() * 90;
+        y1 = up ? 295 + rRand() * 84 : 112 + rRand() * 75;
+        y2 = up ? 120 + rRand() * 72 : 295 + rRand() * 82;
+      }
+
+      // Clamp cleanly inside sky box
+      x1 = Math.max(28, Math.min(w - 28, x1));
+      x2 = Math.max(28, Math.min(w - 28, x2));
+      y1 = Math.max(106, Math.min(384, y1));
+      y2 = Math.max(106, Math.min(384, y2));
+
+      const dist = Math.hypot(x2 - x1, y2 - y1);
+      if (dist >= 170 && avoidSun(x1, y1, x2, y2)) {
+        // Also flip randomly between forward/reverse direction!
+        const flip = rRand() > 0.5;
+        return {
+          x1: Math.round(flip ? x2 : x1),
+          y1: Math.round(flip ? y2 : y1),
+          x2: Math.round(flip ? x1 : x2),
+          y2: Math.round(flip ? y1 : y2),
+          dur: +(7.0 + rRand() * 2.8).toFixed(1),
+          begin: +(-(1.2 + idx * 1.65)).toFixed(1),
+        };
+      }
+    }
+    return fallbackTracks[idx % fallbackTracks.length];
+  };
+
+  const meteorTracks = repoLabels.map((_, idx) => pickMeteorTrack(idx));
+
   const shootingStars = repoLabels.map((name, i) => {
-    const tr = meteorTracks[i % meteorTracks.length];
+    const tr = meteorTracks[i];
     const angle = (Math.atan2(tr.y2 - tr.y1, tr.x2 - tr.x1) * 180) / Math.PI;
     const tagText = `★ ${name}`;
     const tagW = measurePixelText(tagText, 1.15) + 8;
@@ -576,7 +682,7 @@ function makeHero(t, mode, data) {
   <g>
     <animateMotion dur="${tr.dur}s" begin="${tr.begin}s" repeatCount="indefinite" path="${pathD}"/>
     <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.06;0.14;0.78;0.9;1" dur="${tr.dur}s" begin="${tr.begin}s" repeatCount="indefinite"/>
-    <!-- Blazing fading comet tail (userSpaceOnUse gradient so horizontal/angled lines never clip!) -->
+    <!-- Blazing fading comet tail oriented strictly along velocity -->
     <g transform="rotate(${angle.toFixed(1)})">
       <line x1="-68" y1="0" x2="0" y2="0" stroke="url(#tail-${mode})" stroke-width="2.6" stroke-linecap="round"/>
       <line x1="-38" y1="0" x2="0" y2="0" stroke="#ffffff" stroke-width="1.2" opacity="0.85"/>
@@ -584,15 +690,26 @@ function makeHero(t, mode, data) {
     <!-- Bright blocky pixel star head -->
     <rect x="-3" y="-3" width="6" height="6" fill="${t.sun}" opacity="0.65" shape-rendering="crispEdges"/>
     <rect x="-2" y="-2" width="4" height="4" fill="#ffffff" shape-rendering="crispEdges"/>
-    <!-- Repo label gliding above shooting star -->
-    <rect x="${(-tagW / 2).toFixed(1)}" y="-19" width="${tagW.toFixed(1)}" height="12" fill="${t.bg}" stroke="${t.sun}" stroke-width="0.9" opacity="0.9" shape-rendering="crispEdges"/>
+    <!-- Upright repo label gliding cleanly above shooting star -->
+    <rect x="${(-tagW / 2).toFixed(1)}" y="-19" width="${tagW.toFixed(1)}" height="12" fill="${t.bg}" stroke="${t.sun}" stroke-width="0.9" opacity="0.92" shape-rendering="crispEdges"/>
     ${pixelText(tagText, 0, -16, { px: 1.15, fill: t.sun, align: 'center' })}
   </g>`;
   });
 
-  // Compact bottom planet order strip (centered across 828px)
-  const planetChipW = 94;
-  const planetStripStart = cx - (SOLAR_PLANETS.length * planetChipW) / 2 + 12;
+  // Map real GitHub languages (1:1) onto the 8 real-life planetary orbits — label = LANGUAGE + % ONLY!
+  const allLangBytes = Math.max(1, data.languages.reduce((s, l) => s + l.bytes, 0));
+  const planetLangLabels = SOLAR_PLANETS.map((_, i) => {
+    const lang = data.languages[i];
+    if (!lang) return null;
+    const rawPct = (lang.bytes / allLangBytes) * 100;
+    const pctStr = rawPct >= 1 ? `${Math.round(rawPct)}%` : '<1%';
+    const shortName = LANG_SHORT[lang.name] ?? lang.name.toUpperCase().slice(0, 4);
+    return {
+      text: `${lang.name.toUpperCase()} ${pctStr}`,
+      chip: `${shortName} ${pctStr}`,
+      color: lang.color,
+    };
+  });
 
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}" width="${w}" height="${h}" role="img" aria-label="Vighnesh More Real-Life Solar System with Repository Shooting Stars">
   <defs>
@@ -660,7 +777,7 @@ function makeHero(t, mode, data) {
   </g>
   ${pixelText('SUN', cx, cy + 25, { px: 1.25, fill: t.sun, align: 'center' })}
 
-  <!-- All 8 Planets Orbiting in Exact Astronomical Order -->
+  <!-- All 8 Real-Life Planets Orbiting — Labeled with Language & % ONLY -->
   ${SOLAR_PLANETS.map((p, i) => {
     const orbitPath = ellipsePath(cx, cy, p.rx, p.ry, i % 2 === 1);
     const sprite = pixelSprite(0, 0, p.map, p.pal, p.unit);
@@ -670,30 +787,44 @@ function makeHero(t, mode, data) {
     const uranusRing = p.thinRing
       ? `<ellipse cx="0" cy="0" rx="11" ry="2.8" fill="none" stroke="#99f6e4" stroke-width="1.1" opacity="0.55" transform="rotate(72)"/>`
       : '';
-    const labelY = p.map.length * p.unit * 0.5 + 4;
+    const langInfo = planetLangLabels[i];
+    const above = i === 0;
+    const labelY = above
+      ? -(p.map.length * p.unit * 0.5 + 12)
+      : p.map.length * p.unit * 0.5 + 4;
+    const tagW = langInfo ? measurePixelText(langInfo.chip, 1.05) + 6 : 0;
+    const labelEl = langInfo
+      ? `<rect x="${(-tagW / 2).toFixed(1)}" y="${(labelY - 1.5).toFixed(1)}" width="${tagW.toFixed(1)}" height="10" fill="${t.bg}" stroke="${t.border}" stroke-width="0.8" opacity="0.9" shape-rendering="crispEdges"/>${pixelText(langInfo.chip, 0, labelY + 0.3, { px: 1.05, fill: t.inkSoft, align: 'center' })}`
+      : '';
     return `
   <g>
     <animateMotion dur="${p.dur}s" begin="${p.begin}s" repeatCount="indefinite" path="${orbitPath}"/>
     ${saturnRing}${uranusRing}
     ${sprite}
-    ${pixelText(p.short, 0, labelY, { px: 1.05, fill: t.muted, align: 'center' })}
+    ${labelEl}
   </g>`;
   }).join('')}
 
-  <!-- Repository Shooting Stars streaking across Milky Way -->
+  <!-- Repository Shooting Stars streaking across outer sky (avoiding Sun!) -->
   <g clip-path="url(#skyClip-${mode})">
     ${shootingStars.join('')}
   </g>
 
-  <!-- Bottom Dual Legend: Real Planet Order + Shooting-Star Repositories -->
-  <line x1="16" y1="402" x2="${w - 16}" y2="402" stroke="${t.border}" stroke-width="1"/>
-  ${SOLAR_PLANETS.map((p, i) => {
-    const lx = planetStripStart + i * planetChipW;
-    return `<rect x="${lx}" y="414" width="8" height="8" fill="${p.color}" shape-rendering="crispEdges"/>${pixelText(`${i + 1}.${p.short}`, lx + 12, 414, { px: 1.25, fill: t.inkSoft })}`;
-  }).join('')}
+  <!-- Bottom Dual Legend: Language & % Only (2x4 neat grid) + Shooting-Star Repos -->
+  <line x1="16" y1="398" x2="${w - 16}" y2="398" stroke="${t.border}" stroke-width="1"/>
+  ${planetLangLabels
+    .map((info, i) => {
+      if (!info) return '';
+      const col = i % 4;
+      const row = Math.floor(i / 4);
+      const lx = 48 + col * 206;
+      const ly = 407 + row * 14;
+      return `<rect x="${lx}" y="${ly}" width="8" height="8" fill="${SOLAR_PLANETS[i].color}" shape-rendering="crispEdges"/>${pixelText(info.text, lx + 13, ly + 0.5, { px: 1.2, fill: t.inkSoft })}`;
+    })
+    .join('')}
 
-  <line x1="16" y1="432" x2="${w - 16}" y2="432" stroke="${t.border}" stroke-width="1"/>
-  ${pixelText(`★ SHOOTING STARS (REPOS): ${repoLabels.join(' · ')}`, cx, 443, { px: 1.25, fill: t.sun, align: 'center' })}
+  <line x1="16" y1="436" x2="${w - 16}" y2="436" stroke="${t.border}" stroke-width="1"/>
+  ${pixelText(`★ SHOOTING STARS (REPOS): ${repoLabels.join(' · ')}`, cx, 446, { px: 1.25, fill: t.sun, align: 'center' })}
 </svg>`;
 }
 
