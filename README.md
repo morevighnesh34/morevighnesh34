@@ -1,43 +1,41 @@
 <div align="center">
 
-<!-- Animated Console Engineering Dossier Header -->
+<!-- Solar System Orrery Hero (Pure Dark + Minecraft Pixel Font) -->
 <a href="https://morevighnesh34.github.io/Portfolio/">
   <picture>
     <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img src="./assets/hero-dark.svg" width="100%" alt="Vighnesh More — Animated Console Engineering Dossier" />
+    <img src="./assets/hero-dark.svg" width="100%" alt="Vighnesh More — Solar System Profile (languages orbit as planets)" />
   </picture>
 </a>
 
-<br />
-
-<!-- Animated Systems Topology Map -->
-<a href="https://morevighnesh34.github.io/Portfolio/#systems">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="./assets/topology-light.svg" />
-    <img src="./assets/topology-dark.svg" width="100%" alt="Systems Topology Diagram connecting HandSign, ReelPilot, API Rate-Limiter, QueryBee, and Portfolio" />
-  </picture>
-</a>
-
-<!-- Clickable Animated Project Cards (2x2 Grid) -->
-<a href="https://github.com/morevighnesh34/HandSign"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card-handsign-light.svg" /><img src="./assets/card-handsign-dark.svg" width="49%" alt="HandSign — Real-time Indian Sign Language translator" /></picture></a>
-<a href="https://github.com/morevighnesh34/ReelPilot"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card-reelpilot-light.svg" /><img src="./assets/card-reelpilot-dark.svg" width="49%" alt="ReelPilot — Android accessibility overlay" /></picture></a>
-
-<a href="https://github.com/morevighnesh34/API-Rate-Limiter-Monitor"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card-ratelimiter-light.svg" /><img src="./assets/card-ratelimiter-dark.svg" width="49%" alt="API Rate-Limiter & Traffic Monitor — Java 23 Spring Boot AOP" /></picture></a>
-<a href="https://query-bee-mauve.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card-querybee-light.svg" /><img src="./assets/card-querybee-dark.svg" width="49%" alt="QueryBee — Embeddable Dialogflow college chatbot" /></picture></a>
-
-<!-- Animated DSA Telemetry & 2021–2028 Education Route -->
-<a href="https://morevighnesh34.github.io/Portfolio/#dsa">
-  <picture>
-    <source media="(prefers-color-scheme: light)" srcset="./assets/telemetry-light.svg" />
-    <img src="./assets/telemetry-dark.svg" width="100%" alt="DSA Telemetry (LeetCode Vighnesh1234, Codeforces iLikeBiryani) and 2021–2028 Education Path" />
-  </picture>
-</a>
-
-<!-- Source Footprint Bar & CLI Footer -->
+<!-- The Sun (About Vighnesh More) -->
 <a href="https://morevighnesh34.github.io/Portfolio/">
   <picture>
-    <source media="(prefers-color-scheme: light)" srcset="./assets/footer-light.svg" />
-    <img src="./assets/footer-dark.svg" width="100%" alt="Source Footprint across public repositories and live portfolio link" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/about-light.svg" />
+    <img src="./assets/about-dark.svg" width="100%" alt="The Sun — About Vighnesh More" />
+  </picture>
+</a>
+
+<!-- Moon 01–04 (Clickable Project Cards, 2x2 Grid) -->
+<a href="https://github.com/morevighnesh34/HandSign"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card-handsign-light.svg" /><img src="./assets/card-handsign-dark.svg" width="49%" alt="MOON 01: HandSign" /></picture></a>
+<a href="https://github.com/morevighnesh34/ReelPilot"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card-reelpilot-light.svg" /><img src="./assets/card-reelpilot-dark.svg" width="49%" alt="MOON 02: ReelPilot" /></picture></a>
+
+<a href="https://github.com/morevighnesh34/API-Rate-Limiter-Monitor"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card-ratelimiter-light.svg" /><img src="./assets/card-ratelimiter-dark.svg" width="49%" alt="MOON 03: API Rate-Limiter" /></picture></a>
+<a href="https://query-bee-mauve.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card-querybee-light.svg" /><img src="./assets/card-querybee-dark.svg" width="49%" alt="MOON 04: QueryBee" /></picture></a>
+
+<!-- Planets (Language Share & DSA Summary) -->
+<a href="https://morevighnesh34.github.io/Portfolio/#dsa">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
+    <img src="./assets/stack-dark.svg" width="100%" alt="Planets — Languages orbiting the sun" />
+  </picture>
+</a>
+
+<!-- Orbit Log · 26 Weeks -->
+<a href="https://github.com/morevighnesh34">
+  <picture>
+    <source media="(prefers-color-scheme: light)" srcset="./assets/log-light.svg" />
+    <img src="./assets/log-dark.svg" width="100%" alt="Orbit Log — 26 weeks of contributions" />
   </picture>
 </a>
 
