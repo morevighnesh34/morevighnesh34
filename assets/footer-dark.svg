@@ -13,7 +13,7 @@
     <line x1="954" y1="113" x2="954" y2="123"/><line x1="949" y1="118" x2="959" y2="118"/>
   </g>
 
-  <text x="30" y="29" class="mono" font-size="9.5" letter-spacing="1.4" fill="#a49e92">04 // SOURCE_FOOTPRINT (5 PUBLIC REPOS)</text>
+  <text x="30" y="29" class="mono" font-size="9.5" letter-spacing="1.4" fill="#b2aca0">04 // SOURCE_FOOTPRINT (5 PUBLIC REPOS)</text>
   <text x="930" y="29" text-anchor="end" class="mono" font-size="9.5" fill="#ece8df">TOTAL 3.50 MB</text>
 
   <!-- Language stacked bar -->
@@ -22,12 +22,12 @@
 
   <!-- Legend -->
   <g class="mono" font-size="9.5">
-    <rect x="30" y="64" width="7" height="7" fill="#3b82f6"/><text x="41" y="71" fill="#d1ccc0">Python <tspan fill="#787368">52.4%</tspan></text><rect x="159" y="64" width="7" height="7" fill="#06b6d4"/><text x="170" y="71" fill="#d1ccc0">TypeScript <tspan fill="#787368">26.7%</tspan></text><rect x="288" y="64" width="7" height="7" fill="#eab308"/><text x="299" y="71" fill="#d1ccc0">JavaScript <tspan fill="#787368">6.9%</tspan></text><rect x="417" y="64" width="7" height="7" fill="#f97316"/><text x="428" y="71" fill="#d1ccc0">Java <tspan fill="#787368">4.6%</tspan></text><rect x="546" y="64" width="7" height="7" fill="#a855f7"/><text x="557" y="71" fill="#d1ccc0">Kotlin <tspan fill="#787368">4.6%</tspan></text><rect x="675" y="64" width="7" height="7" fill="#ec4899"/><text x="686" y="71" fill="#d1ccc0">CSS <tspan fill="#787368">2.3%</tspan></text><rect x="804" y="64" width="7" height="7" fill="#ff6b4a"/><text x="815" y="71" fill="#d1ccc0">HTML <tspan fill="#787368">1.6%</tspan></text>
+    <rect x="30" y="64" width="7" height="7" fill="#3b82f6"/><text x="41" y="71" fill="#d1ccc0">Python <tspan fill="#8f8a7e">52.4%</tspan></text><rect x="159" y="64" width="7" height="7" fill="#06b6d4"/><text x="170" y="71" fill="#d1ccc0">TypeScript <tspan fill="#8f8a7e">26.7%</tspan></text><rect x="288" y="64" width="7" height="7" fill="#eab308"/><text x="299" y="71" fill="#d1ccc0">JavaScript <tspan fill="#8f8a7e">6.9%</tspan></text><rect x="417" y="64" width="7" height="7" fill="#f97316"/><text x="428" y="71" fill="#d1ccc0">Java <tspan fill="#8f8a7e">4.6%</tspan></text><rect x="546" y="64" width="7" height="7" fill="#a855f7"/><text x="557" y="71" fill="#d1ccc0">Kotlin <tspan fill="#8f8a7e">4.6%</tspan></text><rect x="675" y="64" width="7" height="7" fill="#ec4899"/><text x="686" y="71" fill="#d1ccc0">CSS <tspan fill="#8f8a7e">2.3%</tspan></text><rect x="804" y="64" width="7" height="7" fill="#ff6b4a"/><text x="815" y="71" fill="#d1ccc0">HTML <tspan fill="#8f8a7e">1.6%</tspan></text>
   </g>
 
   <line x1="6" y1="84" x2="954" y2="84" stroke="#282823" stroke-width="1"/>
   <text x="30" y="104" class="mono" font-size="10.5" fill="#ff4f1f">$ open</text>
   <text x="76" y="104" class="mono" font-size="10.5" fill="#38d975">https://morevighnesh34.github.io/Portfolio/</text>
   <rect x="372" y="94" width="7" height="12" fill="#ff4f1f" class="blink"/>
-  <text x="930" y="104" text-anchor="end" class="mono" font-size="9" letter-spacing="1" fill="#787368">AUTO-SYNCED 2026-12-27</text>
+  <text x="930" y="104" text-anchor="end" class="mono" font-size="9" letter-spacing="1" fill="#8f8a7e">AUTO-SYNCED 2026-12-27</text>
 </svg>

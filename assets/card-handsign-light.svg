@@ -15,13 +15,13 @@
   <text x="456" y="20" text-anchor="end" class="mono" font-size="9.5" fill="#9a6300">★ 2</text>
 
   <text x="16" y="57" class="sans" font-size="20" font-weight="700" fill="#171614">HandSign</text>
-  <text x="16" y="76" class="mono" font-size="10.2" fill="#4d4940">Real-time Indian Sign Language translator</text>
-  <text x="16" y="92" class="mono" font-size="10.2" fill="#6b655a">Python 3.12 · MediaPipe · React 19 · Tauri 2</text>
+  <text x="16" y="76" class="mono" font-size="10.2" fill="#454239">Real-time Indian Sign Language translator</text>
+  <text x="16" y="92" class="mono" font-size="10.2" fill="#5e594f">Python 3.12 · MediaPipe · React 19 · Tauri 2</text>
 
   <!-- Mini bespoke live schematic strip -->
   <rect x="16" y="106" width="438" height="28" fill="#eae4d8" stroke="#ccc6b7" stroke-width="1"/>
   
-          <text x="26" y="124" class="mono" font-size="9" fill="#6b655a">CONF GATE</text>
+          <text x="26" y="124" class="mono" font-size="9" fill="#5e594f">CONF GATE</text>
           <rect x="86" y="116" width="160" height="8" fill="#dad3c4" stroke="#ccc6b7"/>
           <rect x="86" y="116" width="146" height="8" fill="#0e7c3d">
             <animate attributeName="width" values="108;150;126;148;108" dur="3.6s" repeatCount="indefinite"/>

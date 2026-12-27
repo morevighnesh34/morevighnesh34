@@ -20,8 +20,8 @@ const THEMES = {
     dot: 'rgba(236,232,223,0.06)',
     ink: '#ece8df',
     secondary: '#d1ccc0',
-    muted: '#a49e92',
-    faint: '#787368',
+    muted: '#b2aca0',
+    faint: '#8f8a7e',
     accent: '#ff4f1f',
     accentSoft: 'rgba(255,79,31,0.14)',
     ok: '#38d975',
@@ -39,8 +39,8 @@ const THEMES = {
     dot: 'rgba(23,22,20,0.075)',
     ink: '#171614',
     secondary: '#2f2d28',
-    muted: '#4d4940',
-    faint: '#6b655a',
+    muted: '#454239',
+    faint: '#5e594f',
     accent: '#d4360f',
     accentSoft: 'rgba(212,54,15,0.12)',
     ok: '#0e7c3d',
@@ -290,9 +290,9 @@ function makeHero(t, mode, data) {
   <line x1="6" y1="38" x2="${w - 6}" y2="38" stroke="${t.line}" stroke-width="1"/>
   <rect x="24" y="18" width="8" height="8" fill="${t.accent}"/>
   <text x="40" y="26" class="mono" font-size="10.5" letter-spacing="1.6" fill="${t.muted}">ENG_DOSSIER // ${USERNAME}</text>
-  <circle cx="718" cy="22" r="3.2" fill="${t.ok}" class="pulse"/>
-  <text x="728" y="26" class="mono" font-size="10" letter-spacing="1.3" fill="${t.ok}">ONLINE</text>
-  <text x="795" y="26" class="mono" font-size="10" letter-spacing="1.2" fill="${t.faint}">BOM · 19.07° N · ${data.updated}</text>
+  <circle cx="678" cy="22" r="3.2" fill="${t.ok}" class="pulse"/>
+  <text x="688" y="26" class="mono" font-size="10" letter-spacing="1.2" fill="${t.ok}">ONLINE</text>
+  <text x="934" y="26" text-anchor="end" class="mono" font-size="10" letter-spacing="1.1" fill="${t.faint}">BOM · 19.07° N · ${data.updated}</text>
 
   <!-- Left Title + Boot Terminal -->
   <text x="32" y="70" class="mono" font-size="10.5" letter-spacing="1.8" fill="${t.accent}">MCA (2026–28) · NMITD  /  BSc IT 8.8 CGPA  /  CET 96 %TILE</text>
@@ -302,7 +302,7 @@ function makeHero(t, mode, data) {
   <rect x="30" y="140" width="654" height="126" fill="${t.elev}" stroke="${t.line}" stroke-width="1"/>
   <line x1="30" y1="162" x2="684" y2="162" stroke="${t.line}" stroke-width="1"/>
   <text x="42" y="155" class="mono" font-size="9.5" letter-spacing="1.2" fill="${t.faint}">TTY0 // neofetch --profile</text>
-  <text x="615" y="155" class="mono" font-size="9.5" fill="${t.accent}">80×24</text>
+  <text x="670" y="155" text-anchor="end" class="mono" font-size="9.5" fill="${t.accent}">80×24</text>
 
   <g class="mono" font-size="11.5">
     <text x="44" y="182" class="l1" fill="${t.accent}">$ whoami</text>

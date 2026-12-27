@@ -15,8 +15,8 @@
   <text x="456" y="20" text-anchor="end" class="mono" font-size="9.5" fill="#9a6300">★ 1</text>
 
   <text x="16" y="57" class="sans" font-size="20" font-weight="700" fill="#171614">QueryBee</text>
-  <text x="16" y="76" class="mono" font-size="10.2" fill="#4d4940">Embeddable Dialogflow college chatbot</text>
-  <text x="16" y="92" class="mono" font-size="10.2" fill="#6b655a">React 18 · Express 4 · Vercel (LIVE)</text>
+  <text x="16" y="76" class="mono" font-size="10.2" fill="#454239">Embeddable Dialogflow college chatbot</text>
+  <text x="16" y="92" class="mono" font-size="10.2" fill="#5e594f">React 18 · Express 4 · Vercel (LIVE)</text>
 
   <!-- Mini bespoke live schematic strip -->
   <rect x="16" y="106" width="438" height="28" fill="#eae4d8" stroke="#ccc6b7" stroke-width="1"/>

@@ -15,13 +15,13 @@
   <text x="456" y="20" text-anchor="end" class="mono" font-size="9.5" fill="#9a6300">★ 1</text>
 
   <text x="16" y="57" class="sans" font-size="20" font-weight="700" fill="#171614">API Rate-Limiter</text>
-  <text x="16" y="76" class="mono" font-size="10.2" fill="#4d4940">Sliding-window limiter &amp; traffic console</text>
-  <text x="16" y="92" class="mono" font-size="10.2" fill="#6b655a">Java 23 · Spring Boot 3.5 · MySQL 8 · JSP</text>
+  <text x="16" y="76" class="mono" font-size="10.2" fill="#454239">Sliding-window limiter &amp; traffic console</text>
+  <text x="16" y="92" class="mono" font-size="10.2" fill="#5e594f">Java 23 · Spring Boot 3.5 · MySQL 8 · JSP</text>
 
   <!-- Mini bespoke live schematic strip -->
   <rect x="16" y="106" width="438" height="28" fill="#eae4d8" stroke="#ccc6b7" stroke-width="1"/>
   
-          <text x="26" y="124" class="mono" font-size="9" fill="#6b655a">WINDOW</text>
+          <text x="26" y="124" class="mono" font-size="9" fill="#5e594f">WINDOW</text>
           
             <rect x="76" y="114" width="11" height="12" fill="#0e7c3d" opacity="0.85">
               <animate attributeName="opacity" values="0.6;1;0.6" dur="1.4s" repeatCount="indefinite"/>

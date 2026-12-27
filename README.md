@@ -43,11 +43,6 @@
 
 <br />
 
-**[`LIVE PORTFOLIO`](https://morevighnesh34.github.io/Portfolio/)** &nbsp;·&nbsp;
-**[`LEETCODE`](https://leetcode.com/u/Vighnesh1234/)** &nbsp;·&nbsp;
-**[`CODEFORCES`](https://codeforces.com/profile/iLikeBiryani)** &nbsp;·&nbsp;
-**[`QUERYBEE DEMO`](https://query-bee-mauve.vercel.app)** &nbsp;·&nbsp;
-**[`INSTAGRAM`](https://www.instagram.com/vighnesh_34_/)** &nbsp;·&nbsp;
-**[`EMAIL`](mailto:morevighnesh123@gmail.com)**
+**[`PORTFOLIO`](https://morevighnesh34.github.io/Portfolio/)** · **[`LEETCODE`](https://leetcode.com/u/Vighnesh1234/)** · **[`CODEFORCES`](https://codeforces.com/profile/iLikeBiryani)** · **[`QUERYBEE`](https://query-bee-mauve.vercel.app)** · **[`INSTAGRAM`](https://www.instagram.com/vighnesh_34_/)** · **[`EMAIL`](mailto:morevighnesh123@gmail.com)**
 
 </div>
