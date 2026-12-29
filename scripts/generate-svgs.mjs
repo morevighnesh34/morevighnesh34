@@ -336,12 +336,13 @@ async function gatherData() {
     bioLine1: 'IT grad building real software in Python, Java,',
     bioLine2: 'React & Android. MCA Y1 NMITD · Mumbai, India.',
     followers: 0,
-    publicRepos: 6,
+    publicRepos: 7,
     totalStars: 6,
     contributions: 144,
-    activeRepo: 'Portfolio',
-    repoNames: ['HandSign', 'ReelPilot', 'Rate-Limiter', 'QueryBee', 'Portfolio'],
+    activeRepo: 'CPU-Process-Scheduler-CLI-',
+    repoNames: ['CPU-Scheduler', 'HandSign', 'ReelPilot', 'Rate-Limiter', 'QueryBee', 'Portfolio'],
     repoStars: {
+      'CPU-Process-Scheduler-CLI-': 0,
       HandSign: 2,
       ReelPilot: 1,
       'API-Rate-Limiter-Monitor': 1,
@@ -349,6 +350,7 @@ async function gatherData() {
       Portfolio: 1,
     },
     repoForks: {
+      'CPU-Process-Scheduler-CLI-': 0,
       HandSign: 0,
       ReelPilot: 0,
       'API-Rate-Limiter-Monitor': 0,
@@ -414,7 +416,11 @@ async function gatherData() {
       if (nonProfile[0]) data.activeRepo = nonProfile[0].name;
       if (nonProfile.length > 0) {
         data.repoNames = nonProfile.slice(0, 6).map((r) =>
-          r.name === 'API-Rate-Limiter-Monitor' ? 'Rate-Limiter' : r.name
+          r.name === 'API-Rate-Limiter-Monitor'
+            ? 'Rate-Limiter'
+            : r.name === 'CPU-Process-Scheduler-CLI-'
+              ? 'CPU-Scheduler'
+              : r.name
         );
       }
       const langTotals = new Map();
@@ -572,8 +578,10 @@ function makeHero(t, mode, data) {
   }
 
   // Shooting stars = GitHub Repositories with randomized directions, guaranteed to AVOID the Sun!
-  const repoLabels = (data.repoNames ?? ['HandSign', 'ReelPilot', 'Rate-Limiter', 'QueryBee', 'Portfolio'])
-    .slice(0, 5)
+  const repoLabels = (
+    data.repoNames ?? ['CPU-Scheduler', 'HandSign', 'ReelPilot', 'Rate-Limiter', 'QueryBee', 'Portfolio']
+  )
+    .slice(0, 6)
     .map((n) => n.toUpperCase());
 
   // Seed varies daily on every auto-sync so directions feel fresh while remaining deterministic per build
@@ -602,7 +610,7 @@ function makeHero(t, mode, data) {
     return true;
   };
 
-  // 5 distinct outer sky corridors (all directions: TL->BR, TR->BL, BL->TR, BR->TL, L->R/R->L)
+  // 6 distinct outer sky corridors (all directions: TL->BR, TR->BL, BL->TR, BR->TL, L->R/R->L)
   // Guaranteed clear of the central Sun + inner planet cluster
   const fallbackTracks = [
     { x1: 36, y1: 112, x2: 330, y2: 186, dur: 7.4, begin: -2.0 },  // Top-left -> down-right
@@ -610,6 +618,7 @@ function makeHero(t, mode, data) {
     { x1: 52, y1: 362, x2: 268, y2: 238, dur: 8.8, begin: -4.8 },  // Bottom-left -> up-right
     { x1: 836, y1: 364, x2: 560, y2: 338, dur: 7.9, begin: -1.4 }, // Bottom-right -> left
     { x1: 245, y1: 110, x2: 650, y2: 122, dur: 9.1, begin: -5.6 }, // High sweep left -> right
+    { x1: 610, y1: 356, x2: 240, y2: 368, dur: 8.5, begin: -6.2 }, // Low sweep right -> left
   ];
 
   // Attempt randomized multi-direction tracks for each repo while respecting Sun clearance
@@ -1061,6 +1070,18 @@ async function main() {
         forks: data.repoForks.QueryBee ?? 0,
         dur: 3.8,
         badge: 'LIVE DEMO',
+      },
+      {
+        file: `card-cpuscheduler-${mode}.svg`,
+        moon: 'MOON 05',
+        title: 'CPU Scheduler',
+        line1: 'FCFS, Priority & Round Robin Java CLI',
+        line2: 'Java 21 · CircularQueue · PriorityQueue',
+        lang: 'Java',
+        color: '#b07219',
+        stars: data.repoStars['CPU-Process-Scheduler-CLI-'] ?? 0,
+        forks: data.repoForks['CPU-Process-Scheduler-CLI-'] ?? 0,
+        dur: 4.5,
       },
     ];
 
