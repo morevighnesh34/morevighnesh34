@@ -4,7 +4,7 @@ on:
   push:
     branches: ['main']
   schedule:
-    - cron: '0 */12 * * *' # Refresh GitHub, LeetCode & Codeforces SVGs every 12h
+    - cron: '0 */6 * * *' # Refresh GitHub, LeetCode & Codeforces SVGs every 6h
   workflow_dispatch:
 
 permissions:

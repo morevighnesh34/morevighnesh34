@@ -23,7 +23,7 @@
 <a href="https://github.com/morevighnesh34/API-Rate-Limiter-Monitor"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card-ratelimiter-light.svg" /><img src="./assets/card-ratelimiter-dark.svg" width="49%" alt="MOON 03: API Rate-Limiter" /></picture></a>
 <a href="https://query-bee-mauve.vercel.app"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card-querybee-light.svg" /><img src="./assets/card-querybee-dark.svg" width="49%" alt="MOON 04: QueryBee" /></picture></a>
 
-<a href="https://github.com/morevighnesh34/CPU-Process-Scheduler-CLI-"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card-cpuscheduler-light.svg" /><img src="./assets/card-cpuscheduler-dark.svg" width="49%" alt="MOON 05: CPU Process Scheduler" /></picture></a>
+<a href="https://github.com/morevighnesh34/CPU-Process-Scheduler-CLI"><picture><source media="(prefers-color-scheme: light)" srcset="./assets/card-cpuscheduler-light.svg" /><img src="./assets/card-cpuscheduler-dark.svg" width="49%" alt="MOON 05: CPU Process Scheduler" /></picture></a>
 
 <!-- Planets (Language Share & DSA Summary) -->
 <a href="https://morevighnesh34.github.io/Portfolio/#dsa">

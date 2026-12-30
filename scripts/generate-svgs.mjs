@@ -63,6 +63,8 @@ const THEMES = {
   },
 };
 
+const IGNORED_LANGS = new Set(['PowerShell', 'NSIS']);
+
 const LANG_SHORT = {
   Python: 'PY',
   TypeScript: 'TS',
@@ -72,6 +74,27 @@ const LANG_SHORT = {
   CSS: 'CSS',
   HTML: 'HTML',
   Rust: 'RUST',
+  'C++': 'C++',
+  C: 'C',
+  'C#': 'C#',
+  Go: 'GO',
+  Dart: 'DART',
+  Swift: 'SWFT',
+  PHP: 'PHP',
+  Ruby: 'RB',
+  SQL: 'SQL',
+  Shell: 'SH',
+  Scala: 'SCLA',
+  Vue: 'VUE',
+  Svelte: 'SVLT',
+  'Jupyter Notebook': 'IPYNB',
+  R: 'R',
+  Lua: 'LUA',
+  Zig: 'ZIG',
+  Elixir: 'EX',
+  Haskell: 'HS',
+  Solidity: 'SOL',
+  Dockerfile: 'DOCK',
   PowerShell: 'PS',
 };
 
@@ -84,8 +107,43 @@ const LANG_COLORS = {
   CSS: '#ec4899',
   HTML: '#e34c26',
   Rust: '#dea584',
+  'C++': '#f34b7d',
+  C: '#555555',
+  'C#': '#178600',
+  Go: '#00add8',
+  Dart: '#00b4ab',
+  Swift: '#f05138',
+  PHP: '#4f5d95',
+  Ruby: '#701516',
+  SQL: '#e38c00',
+  Shell: '#89e051',
+  Scala: '#c22d40',
+  Vue: '#41b883',
+  Svelte: '#ff3e00',
+  'Jupyter Notebook': '#da5b0b',
+  R: '#198ce7',
+  Lua: '#000080',
+  Zig: '#ec915c',
+  Elixir: '#6e4a7e',
+  Haskell: '#5e5086',
+  Solidity: '#aa6746',
+  Dockerfile: '#384d54',
   PowerShell: '#64748b',
 };
+
+const FALLBACK_LANG_PALETTE = ['#38bdf8', '#fb923c', '#a3e635', '#f472b6', '#c084fc', '#2dd4bf'];
+
+function getLangColor(name) {
+  if (LANG_COLORS[name]) return LANG_COLORS[name];
+  let h = 0;
+  for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) >>> 0;
+  return FALLBACK_LANG_PALETTE[h % FALLBACK_LANG_PALETTE.length];
+}
+
+function getLangShort(name) {
+  if (LANG_SHORT[name]) return LANG_SHORT[name];
+  return name.toUpperCase().replace(/[^A-Z0-9+#]/g, '').slice(0, 4) || 'CODE';
+}
 
 const PLANET_DARK_SHADE = {
   '#3572a5': '#1e4261',
@@ -97,6 +155,29 @@ const PLANET_DARK_SHADE = {
   '#e34c26': '#8a2c14',
   '#dea584': '#8c6148',
 };
+
+function getDarkShade(hex) {
+  if (PLANET_DARK_SHADE[hex]) return PLANET_DARK_SHADE[hex];
+  const m = /^#?([0-9a-f]{6})$/i.exec(hex);
+  if (!m) return '#27272a';
+  const n = parseInt(m[1], 16);
+  const r = Math.round(((n >> 16) & 255) * 0.56);
+  const g = Math.round(((n >> 8) & 255) * 0.56);
+  const b = Math.round((n & 255) * 0.56);
+  return `#${((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1)}`;
+}
+
+const REPO_LABEL_ALIASES = {
+  'API-Rate-Limiter-Monitor': 'Rate-Limiter',
+  'CPU-Process-Scheduler-CLI': 'CPU-Scheduler',
+  'CPU-Process-Scheduler-CLI-': 'CPU-Scheduler',
+};
+
+function formatRepoStarLabel(name) {
+  if (REPO_LABEL_ALIASES[name]) return REPO_LABEL_ALIASES[name];
+  const cleaned = name.replace(/[-_]+$/g, '');
+  return cleaned.length > 16 ? cleaned.slice(0, 15) + '..' : cleaned;
+}
 
 // Custom Minecraft-style pixel sprites for all 8 real-life planets + generic language sphere
 function pixelSprite(cx, cy, map, palette, unit) {
@@ -121,6 +202,7 @@ const SOLAR_PLANETS = [
   {
     name: 'MERCURY',
     short: 'MER',
+    sizeRank: 7, // 2,440 km radius (8th / smallest planet -> lowest language %)
     color: '#a1a1aa',
     rx: 68, ry: 22, dur: 8, begin: -4.8, unit: 1.8,
     map: ['0110','1121','1213','0330'],
@@ -129,6 +211,7 @@ const SOLAR_PLANETS = [
   {
     name: 'VENUS',
     short: 'VEN',
+    sizeRank: 5, // 6,052 km radius (6th largest)
     color: '#e7c88a',
     rx: 100, ry: 32, dur: 11.5, begin: -0.9, unit: 2.0,
     map: ['01110','12211','11131','11331','03330'],
@@ -137,6 +220,7 @@ const SOLAR_PLANETS = [
   {
     name: 'EARTH',
     short: 'EAR',
+    sizeRank: 4, // 6,371 km radius (5th largest)
     color: '#3b82f6',
     rx: 134, ry: 43, dur: 15.5, begin: -11.4, unit: 2.1,
     map: ['012210','112211','122113','111213','113123','033330'],
@@ -145,6 +229,7 @@ const SOLAR_PLANETS = [
   {
     name: 'MARS',
     short: 'MAR',
+    sizeRank: 6, // 3,390 km radius (7th largest)
     color: '#d9534f',
     rx: 168, ry: 54, dur: 20, begin: -7.0, unit: 1.9,
     map: ['01110','12111','11311','11131','03330'],
@@ -153,6 +238,7 @@ const SOLAR_PLANETS = [
   {
     name: 'JUPITER',
     short: 'JUP',
+    sizeRank: 0, // 69,911 km radius (1st / largest planet -> highest language %)
     color: '#d4a373',
     rx: 222, ry: 73, dur: 27, begin: -15.6, unit: 2.5,
     map: ['00111100','01222210','11111113','12422233','11111133','12222333','03333330','00333300'],
@@ -161,6 +247,7 @@ const SOLAR_PLANETS = [
   {
     name: 'SATURN',
     short: 'SAT',
+    sizeRank: 1, // 58,232 km radius (2nd largest)
     color: '#e5c983',
     rx: 274, ry: 91, dur: 34, begin: -9.5, unit: 2.4,
     ring: true,
@@ -170,6 +257,7 @@ const SOLAR_PLANETS = [
   {
     name: 'URANUS',
     short: 'URA',
+    sizeRank: 2, // 25,362 km radius (3rd largest)
     color: '#7dd3c8',
     rx: 322, ry: 108, dur: 41, begin: -27.5, unit: 2.1,
     thinRing: true,
@@ -179,6 +267,7 @@ const SOLAR_PLANETS = [
   {
     name: 'NEPTUNE',
     short: 'NEP',
+    sizeRank: 3, // 24,622 km radius (4th largest)
     color: '#4f6fd6',
     rx: 366, ry: 124, dur: 49, begin: -2.0, unit: 2.1,
     map: ['011110','122111','111213','111133','133333','033330'],
@@ -188,7 +277,7 @@ const SOLAR_PLANETS = [
 
 // Blocky Minecraft-style pixel planet sphere centered at (cx, cy) — used in stack & cards
 function pixelPlanet(cx, cy, r, color, { ring = false, t } = {}) {
-  const shade = PLANET_DARK_SHADE[color] ?? '#27272a';
+  const shade = getDarkShade(color);
   const unit = Math.max(2, Math.round((r * 2) / 7));
   const map = [
     '0011100',
@@ -339,10 +428,10 @@ async function gatherData() {
     publicRepos: 7,
     totalStars: 6,
     contributions: 144,
-    activeRepo: 'CPU-Process-Scheduler-CLI-',
-    repoNames: ['CPU-Scheduler', 'HandSign', 'ReelPilot', 'Rate-Limiter', 'QueryBee', 'Portfolio'],
+    activeRepo: 'CPU-Process-Scheduler-CLI',
+    repoNames: ['CPU-Scheduler', 'Portfolio', 'HandSign', 'ReelPilot', 'Rate-Limiter', 'QueryBee'],
     repoStars: {
-      'CPU-Process-Scheduler-CLI-': 0,
+      'CPU-Process-Scheduler-CLI': 0,
       HandSign: 2,
       ReelPilot: 1,
       'API-Rate-Limiter-Monitor': 1,
@@ -350,22 +439,23 @@ async function gatherData() {
       Portfolio: 1,
     },
     repoForks: {
-      'CPU-Process-Scheduler-CLI-': 0,
+      'CPU-Process-Scheduler-CLI': 0,
       HandSign: 0,
       ReelPilot: 0,
       'API-Rate-Limiter-Monitor': 0,
       QueryBee: 0,
     },
     languages: [
-      { name: 'Python', bytes: 1781108, color: '#3572a5' },
-      { name: 'TypeScript', bytes: 950000, color: '#3178c6' },
-      { name: 'JavaScript', bytes: 233209, color: '#f1e05a' },
-      { name: 'Java', bytes: 160270, color: '#b07219' },
+      { name: 'Python', bytes: 1837156, color: '#3572a5' },
+      { name: 'TypeScript', bytes: 970947, color: '#3178c6' },
+      { name: 'JavaScript', bytes: 242232, color: '#f1e05a' },
+      { name: 'Java', bytes: 175575, color: '#b07219' },
       { name: 'Kotlin', bytes: 159859, color: '#a97bff' },
-      { name: 'CSS', bytes: 78000, color: '#ec4899' },
-      { name: 'HTML', bytes: 57000, color: '#e34c26' },
-      { name: 'Rust', bytes: 30208, color: '#dea584' },
+      { name: 'CSS', bytes: 82226, color: '#ec4899' },
+      { name: 'HTML', bytes: 57385, color: '#e34c26' },
+      { name: 'Rust', bytes: 30237, color: '#dea584' },
     ],
+    totalLangBytes: 3555617,
     lc: { all: 116, easy: 70, medium: 39, hard: 7, streak: 51 },
     cf: { ok: 16, total: 17 },
     streak: 1,
@@ -405,26 +495,25 @@ async function gatherData() {
     data.followers = user.followers ?? data.followers;
     data.publicRepos = user.public_repos ?? data.publicRepos;
 
-    const rawRepos = await fetchJson(
-      `https://api.github.com/users/${USERNAME}/repos?sort=pushed&per_page=100`,
-      { headers: ghHeaders }
-    );
+    const rawRepos = [];
+    for (let page = 1; page <= 10; page++) {
+      const batch = await fetchJson(
+        `https://api.github.com/users/${USERNAME}/repos?sort=pushed&per_page=100&page=${page}`,
+        { headers: ghHeaders }
+      );
+      rawRepos.push(...batch);
+      if (batch.length < 100) break;
+    }
     const repos = rawRepos.filter((r) => !r.fork);
     if (repos.length > 0) {
       data.totalStars = repos.reduce((s, r) => s + (r.stargazers_count ?? 0), 0);
       const nonProfile = repos.filter((r) => r.name.toLowerCase() !== USERNAME.toLowerCase());
       if (nonProfile[0]) data.activeRepo = nonProfile[0].name;
       if (nonProfile.length > 0) {
-        data.repoNames = nonProfile.slice(0, 6).map((r) =>
-          r.name === 'API-Rate-Limiter-Monitor'
-            ? 'Rate-Limiter'
-            : r.name === 'CPU-Process-Scheduler-CLI-'
-              ? 'CPU-Scheduler'
-              : r.name
-        );
+        data.repoNames = nonProfile.map((r) => formatRepoStarLabel(r.name));
       }
       const langTotals = new Map();
-      let fetchedLangRepos = 0;
+      let respondedRepos = 0;
       for (const r of nonProfile) {
         data.repoStars[r.name] = r.stargazers_count ?? 0;
         data.repoForks[r.name] = r.forks_count ?? 0;
@@ -433,9 +522,9 @@ async function gatherData() {
             `https://api.github.com/repos/${USERNAME}/${encodeURIComponent(r.name)}/languages`,
             { headers: ghHeaders }
           );
-          if (Object.keys(lm).length > 0) fetchedLangRepos++;
+          respondedRepos++;
           for (const [k, v] of Object.entries(lm)) {
-            if (v > 0 && k !== 'PowerShell' && k !== 'NSIS') {
+            if (v > 0 && !IGNORED_LANGS.has(k)) {
               langTotals.set(k, (langTotals.get(k) ?? 0) + v);
             }
           }
@@ -443,16 +532,15 @@ async function gatherData() {
           // ignore rate-limit error for individual repo
         }
       }
-      // Only overwrite verified language totals when all/nearly all repos responded (prevents 403 partial skew)
-      if (fetchedLangRepos >= Math.max(4, nonProfile.length - 1) && langTotals.size >= 5) {
-        data.languages = [...langTotals.entries()]
-          .sort((a, b) => b[1] - a[1])
-          .slice(0, 8)
-          .map(([name, bytes]) => ({
-            name,
-            bytes,
-            color: LANG_COLORS[name] ?? '#a1a1aa',
-          }));
+      // Overwrite language totals whenever API responded for at least 75% of repos (empty repos still count!)
+      if (respondedRepos >= Math.ceil(nonProfile.length * 0.75) && langTotals.size > 0) {
+        const sortedLangs = [...langTotals.entries()].sort((a, b) => b[1] - a[1]);
+        data.totalLangBytes = sortedLangs.reduce((sum, [, bytes]) => sum + bytes, 0);
+        data.languages = sortedLangs.slice(0, 8).map(([name, bytes]) => ({
+          name,
+          bytes,
+          color: getLangColor(name),
+        }));
       }
     }
   } catch (e) {
@@ -535,12 +623,31 @@ async function gatherData() {
   return data;
 }
 
-// ---------- 1. REAL-LIFE SOLAR SYSTEM + MILKY WAY REPO SHOOTING STARS (880x468) ----------
+// ---------- 1. REAL-LIFE SOLAR SYSTEM + MILKY WAY REPO SHOOTING STARS (880px wide) ----------
 function makeHero(t, mode, data) {
   const w = 880;
-  const h = 468;
   const cx = 440;
   const cy = 248;
+
+  // Shooting stars = ALL non-fork GitHub Repositories with randomized directions, guaranteed to AVOID the Sun!
+  const repoLabels = (
+    data.repoNames ?? ['CPU-Scheduler', 'Portfolio', 'HandSign', 'ReelPilot', 'Rate-Limiter', 'QueryBee']
+  ).map((n) => n.toUpperCase());
+
+  // Wrap bottom repo footer neatly across lines so adding more repos never overflows horizontally
+  const starFooterLines = [];
+  let curLine = '★ SHOOTING STARS (REPOS): ';
+  for (let i = 0; i < repoLabels.length; i++) {
+    const token = (i === 0 || curLine === '' ? '' : ' · ') + repoLabels[i];
+    if (curLine !== '' && measurePixelText(curLine + token, 1.25) > w - 52) {
+      starFooterLines.push(curLine);
+      curLine = repoLabels[i];
+    } else {
+      curLine += token;
+    }
+  }
+  if (curLine) starFooterLines.push(curLine);
+  const h = 442 + Math.max(1, starFooterLines.length) * 14 + 12;
 
   const stars = seededStars(54, w, h, { x1: 230, x2: 650, y1: 12, y2: 96 });
 
@@ -576,13 +683,6 @@ function makeHero(t, mode, data) {
       `<rect x="${ax}" y="${ay}" width="${sz}" height="${sz}" fill="${t.faint}" opacity="${i % 2 === 0 ? 0.7 : 0.4}" shape-rendering="crispEdges"/>`
     );
   }
-
-  // Shooting stars = GitHub Repositories with randomized directions, guaranteed to AVOID the Sun!
-  const repoLabels = (
-    data.repoNames ?? ['CPU-Scheduler', 'HandSign', 'ReelPilot', 'Rate-Limiter', 'QueryBee', 'Portfolio']
-  )
-    .slice(0, 6)
-    .map((n) => n.toUpperCase());
 
   // Seed varies daily on every auto-sync so directions feel fresh while remaining deterministic per build
   const seedStr = `${data.updated}-${repoLabels.join('')}`;
@@ -664,19 +764,25 @@ function makeHero(t, mode, data) {
 
       const dist = Math.hypot(x2 - x1, y2 - y1);
       if (dist >= 170 && avoidSun(x1, y1, x2, y2)) {
-        // Also flip randomly between forward/reverse direction!
+        // Also flip randomly between forward/reverse direction and stagger evenly across repo count!
         const flip = rRand() > 0.5;
+        const dur = +((repoLabels.length > 8 ? 9.2 : 7.0) + rRand() * 2.8).toFixed(1);
+        const begin = +(-((idx / Math.max(1, repoLabels.length)) * dur + (idx % 3) * 0.35)).toFixed(1);
         return {
           x1: Math.round(flip ? x2 : x1),
           y1: Math.round(flip ? y2 : y1),
           x2: Math.round(flip ? x1 : x2),
           y2: Math.round(flip ? y1 : y2),
-          dur: +(7.0 + rRand() * 2.8).toFixed(1),
-          begin: +(-(1.2 + idx * 1.65)).toFixed(1),
+          dur,
+          begin,
         };
       }
     }
-    return fallbackTracks[idx % fallbackTracks.length];
+    const fb = fallbackTracks[idx % fallbackTracks.length];
+    return {
+      ...fb,
+      begin: +(-((idx / Math.max(1, repoLabels.length)) * fb.dur)).toFixed(1),
+    };
   };
 
   const meteorTracks = repoLabels.map((_, idx) => pickMeteorTrack(idx));
@@ -705,16 +811,24 @@ function makeHero(t, mode, data) {
   </g>`;
   });
 
-  // Map real GitHub languages (1:1) onto the 8 real-life planetary orbits — label = LANGUAGE + % ONLY!
-  const allLangBytes = Math.max(1, data.languages.reduce((s, l) => s + l.bytes, 0));
-  const planetLangLabels = SOLAR_PLANETS.map((_, i) => {
-    const lang = data.languages[i];
+  // Map real GitHub languages to the 8 real-life planets by planet size (Jupiter = #1 largest %, Mercury = #8 smallest %)
+  const allLangBytes = Math.max(
+    1,
+    data.totalLangBytes ?? data.languages.reduce((s, l) => s + l.bytes, 0)
+  );
+  const planetLangLabels = SOLAR_PLANETS.map((planet) => {
+    const lang = data.languages[planet.sizeRank];
     if (!lang) return null;
     const rawPct = (lang.bytes / allLangBytes) * 100;
     const pctStr = rawPct >= 1 ? `${Math.round(rawPct)}%` : '<1%';
-    const shortName = LANG_SHORT[lang.name] ?? lang.name.toUpperCase().slice(0, 4);
+    const shortName = getLangShort(lang.name);
+    const fullUpper = lang.name.toUpperCase();
+    const displayName = fullUpper.length > 13 ? `${fullUpper.slice(0, 11)}..` : fullUpper;
     return {
-      text: `${lang.name.toUpperCase()} ${pctStr}`,
+      planetName: planet.name,
+      planetColor: planet.color,
+      sizeRank: planet.sizeRank,
+      text: `${displayName} ${pctStr}`,
       chip: `${shortName} ${pctStr}`,
       color: lang.color,
     };
@@ -819,21 +933,26 @@ function makeHero(t, mode, data) {
     ${shootingStars.join('')}
   </g>
 
-  <!-- Bottom Dual Legend: Language & % Only (2x4 neat grid) + Shooting-Star Repos -->
+  <!-- Bottom Dual Legend: Ranked by Planet Size (Jupiter #1 -> Mercury #8) + Auto-wrapped Shooting-Star Repos -->
   <line x1="16" y1="398" x2="${w - 16}" y2="398" stroke="${t.border}" stroke-width="1"/>
   ${planetLangLabels
+    .filter(Boolean)
+    .sort((a, b) => a.sizeRank - b.sizeRank)
     .map((info, i) => {
-      if (!info) return '';
       const col = i % 4;
       const row = Math.floor(i / 4);
       const lx = 48 + col * 206;
       const ly = 407 + row * 14;
-      return `<rect x="${lx}" y="${ly}" width="8" height="8" fill="${SOLAR_PLANETS[i].color}" shape-rendering="crispEdges"/>${pixelText(info.text, lx + 13, ly + 0.5, { px: 1.2, fill: t.inkSoft })}`;
+      return `<rect x="${lx}" y="${ly}" width="8" height="8" fill="${info.planetColor}" shape-rendering="crispEdges"/>${pixelText(info.text, lx + 13, ly + 0.5, { px: 1.2, fill: t.inkSoft })}`;
     })
     .join('')}
 
   <line x1="16" y1="436" x2="${w - 16}" y2="436" stroke="${t.border}" stroke-width="1"/>
-  ${pixelText(`★ SHOOTING STARS (REPOS): ${repoLabels.join(' · ')}`, cx, 446, { px: 1.25, fill: t.sun, align: 'center' })}
+  ${starFooterLines
+    .map((line, i) =>
+      pixelText(line, cx, 445 + i * 14, { px: 1.25, fill: t.sun, align: 'center' })
+    )
+    .join('')}
 </svg>`;
 }
 
@@ -909,7 +1028,10 @@ function makeMoonCard(t, mode, cfg) {
 function makeStack(t, mode, data) {
   const w = 880;
   const h = 274;
-  const totalBytes = Math.max(1, data.languages.reduce((s, l) => s + l.bytes, 0));
+  const totalBytes = Math.max(
+    1,
+    data.totalLangBytes ?? data.languages.reduce((s, l) => s + l.bytes, 0)
+  );
   const barX = 228;
   const barW = 540;
 
@@ -927,9 +1049,11 @@ function makeStack(t, mode, data) {
       const y = 66 + i * 32;
       const pct = Math.round((l.bytes / totalBytes) * 100);
       const fillW = Math.max(12, Math.round((l.bytes / totalBytes) * barW));
+      const label = l.name.toUpperCase();
+      const shortLabel = label.length > 13 ? `${label.slice(0, 11)}..` : label;
       return `
   ${pixelPlanet(40, y + 10, 8, l.color)}
-  ${pixelText(l.name.toUpperCase(), 62, y + 4, { px: 1.75, fill: t.inkSoft })}
+  ${pixelText(shortLabel, 62, y + 4, { px: 1.75, fill: t.inkSoft })}
   <rect x="${barX}" y="${y + 2}" width="${barW}" height="16" fill="${t.elev}" stroke="${t.border}" stroke-width="1.5" shape-rendering="crispEdges"/>
   <rect x="${barX + 2}" y="${y + 4}" width="${Math.max(4, fillW - 4)}" height="12" fill="${l.color}" shape-rendering="crispEdges">
     <animate attributeName="width" values="0;${Math.max(4, fillW - 4)}" dur="${0.6 + i * 0.1}s" fill="freeze"/>
@@ -1079,8 +1203,8 @@ async function main() {
         line2: 'Java 21 · CircularQueue · PriorityQueue',
         lang: 'Java',
         color: '#b07219',
-        stars: data.repoStars['CPU-Process-Scheduler-CLI-'] ?? 0,
-        forks: data.repoForks['CPU-Process-Scheduler-CLI-'] ?? 0,
+        stars: data.repoStars['CPU-Process-Scheduler-CLI'] ?? 0,
+        forks: data.repoForks['CPU-Process-Scheduler-CLI'] ?? 0,
         dur: 4.5,
       },
     ];
